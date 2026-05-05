@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+  <meta charset="utf-8">
+  <title>Kesäkalenteri (lukittu)</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background-color: #eef6ff;
+      margin: 0;
+      padding: 30px 15px;
+    }
+
+    .door {
+      display: inline-block;
+      width: 120px;
+      height: 120px;
+      margin: 15px;
+      background-color: #2b7cff;
+      color: white;
+      font-size: 30px;
+      line-height: 120px;
+      cursor: pointer;
+      border-radius: 10px;
+      transition: 0.3s;
+      user-select: none;
+    }
+
+    .door.locked {
+      background-color: #ccc;
+      cursor: not-allowed;
+      opacity: 0.7;
+    }
+
+    .door:hover:not(.locked) {
+      background-color: #145edb;
+    }
+
+    #result {
+      margin-top: 30px;
+      font-size: 22px;
+      font-weight: bold;
+      min-height: 1.2em;
+    }
+
+    #image {
+      margin-top: 20px;
+      width: 200px;
+      height: auto;
+      border-radius: 10px;
+      display: none;
+    }
+
+    .maps-link {
+      display: inline-block;
+      margin: 15px 0 25px;
+      padding: 10px 16px;
+      background-color: #ffffff;
+      color: #145edb;
+      border: 2px solid #145edb;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+    }
+
+    .maps-link:hover {
+      background-color: #e5efff;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Tikon kesäkalenteri 2026</h1>
+  <p>Luukut aukeavat 18.5. eteenpäin maanantaisin.</p>
+
+  <a class="maps-link" href="https://www.google.com/maps/search/?api=1&query=Helsinki%2C%20Finland" target="_blank" rel="noopener noreferrer">
+    Avaa Helsinki Google Mapsissa
+  </a>
+
+  <div class="door" data-pvm="2026-05-18" onclick="openDoor(1, this)">1</div>
+  <div class="door" data-pvm="2026-05-25" onclick="openDoor(2, this)">2</div>
+  <div class="door" data-pvm="2026-06-01" onclick="openDoor(3, this)">3</div>
+  <div class="door" data-pvm="2026-06-08" onclick="openDoor(4, this)">4</div>
+  <div class="door" data-pvm="2026-06-15" onclick="openDoor(5, this)">5</div>
+  <div class="door" data-pvm="2026-06-22" onclick="openDoor(6, this)">6</div>
+  <div class="door" data-pvm="2026-06-29" onclick="openDoor(7, this)">7</div>
+  <div class="door" data-pvm="2026-07-06" onclick="openDoor(8, this)">8</div>
+  <div class="door" data-pvm="2026-07-13" onclick="openDoor(9, this)">9</div>
+  <div class="door" data-pvm="2026-07-20" onclick="openDoor(10, this)">10</div>
+  <div class="door" data-pvm="2026-07-27" onclick="openDoor(11, this)">11</div>
+  <div class="door" data-pvm="2026-08-03" onclick="openDoor(12, this)">12</div>
+  <div class="door" data-pvm="2026-08-10" onclick="openDoor(13, this)">13</div>
+
+  <div id="result"></div>
+  <img id="image" src="" alt="Luukun kuva">
+
+  <script>
+    window.onload = function() {
+      tarkastaLuukut();
+    };
+
+    function tarkastaLuukut() {
+      const nyt = new Date();
+      const tanaan = new Date(nyt.getFullYear(), nyt.getMonth(), nyt.getDate());
+      const luukut = document.querySelectorAll(".door");
+
+      luukut.forEach(luukku => {
+        const avausPaiva = paivamaaraPaivanAlussa(luukku.getAttribute("data-pvm"));
+
+        if (tanaan < avausPaiva) {
+          luukku.classList.add("locked");
+        } else {
+          luukku.classList.remove("locked");
+        }
+      });
+    }
+
+    function openDoor(number, element) {
+      const nyt = new Date();
+      const tanaan = new Date(nyt.getFullYear(), nyt.getMonth(), nyt.getDate());
+      const avausPaiva = paivamaaraPaivanAlussa(element.getAttribute("data-pvm"));
+
+      if (tanaan < avausPaiva) {
+        alert("Tämä luukku aukeaa vasta " + avausPaiva.toLocaleDateString("fi-FI"));
+        return;
+      }
+
+      naytaLuukku(number);
+    }
+
+    function haeLuukunSisalto(number) {
+      const luukut = {
+        1: {
+          message: "Luukku 1: Suunnistus – lähde iltarasteille!",
+          imgSrc: "suunnistus.png"
+        },
+        2: {
+          message: "Luukku 2: Melonta – käy merimelojien majalla kokeilemassa!",
+          imgSrc: "melonta.png"
+        },
+        3: {
+          message: "Luukku 3: Kiipeily – suuntaa Boulderkeskus Konalaan!",
+          imgSrc: "boulder.png"
+        },
+        4: {
+          message: "Luukku 4: Auringonnousu – mene katsomaan, kun aurinko nousee!",
+          imgSrc: "sunrise.jpg"
+        },
+        5: {
+          message: "Luukku 5: Sosiaalinen media – pidä päivä ilman someja!",
+          imgSrc: "some.jpg"
+        },
+        6: {
+          message: "Luukku 6: Kyllä käy – vastaa kaikkeen kyllä!",
+          imgSrc: "yes.jpg"
+        },
+        7: {
+          message: "Luukku 7: Lenkkeily – kävele tai juokse Seurasaarenselän rantareitti!",
+          imgSrc: "run.jpg"
+        },
+        8: {
+          message: "Luukku 8: Pyöräily – lenkki joko omalla, tai kaupunkipyörällä!",
+          imgSrc: "cycling.jpg"
+        },
+        9: {
+          message: "Luukku 9: Ulkokuntosali – etsi mieleinen sali ja tee kuntopiiri!",
+          imgSrc: "gym.jpg"
+        },
+        10: {
+          message: "Luukku 10: Suomenlinna – ota lautta ja suuntaa Suokkiin!",
+          imgSrc: "suomenlinna.jpg"
+        },
+        11: {
+          message: "Luukku 11: Piknik – etsi kiva kallio ja pidä piknik!",
+          imgSrc: "picnic.jpg"
+        },
+        12: {
+          message: "Luukku 12: Julkinen liikenne – tutki reittejä ja käy mielenkiintoisessa paikassa!",
+          imgSrc: "spora.jpg"
+        },
+        13: {
+          message: "Luukku 13: Luonnonsuojelualue – etsi kiva suojeltu alue ja nauti luonnosta!",
+          imgSrc: "nuuksio.jpg"
+        }
+      };
+
+      return luukut[number];
+    }
+
+    function naytaLuukku(number) {
+      const sisalto = haeLuukunSisalto(number);
+
+      document.getElementById("result").textContent = sisalto.message;
+
+      const imgElement = document.getElementById("image");
+
+      if (sisalto.imgSrc) {
+        imgElement.src = sisalto.imgSrc;
+        imgElement.style.display = "inline-block";
+      } else {
+        imgElement.removeAttribute("src");
+        imgElement.style.display = "none";
+      }
+    }
+
+    function paivamaaraPaivanAlussa(pvmTeksti) {
+      const osat = pvmTeksti.split("-");
+      return new Date(Number(osat[0]), Number(osat[1]) - 1, Number(osat[2]));
+    }
+  </script>
+
+</body>
+</html>
